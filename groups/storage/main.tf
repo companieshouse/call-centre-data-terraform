@@ -4,7 +4,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 4.0.0, < 6.73.1"
+      version = ">= 4.0.0, < 6.75.1"
     }
     vault = {
       source = "hashicorp/vault"
