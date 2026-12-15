@@ -122,8 +122,18 @@ data "aws_iam_roles" "call_centre_data" {
   path_prefix = "/aws-reserved/sso.amazonaws.com/${var.region}"
 }
 
+data "aws_iam_roles" "sso_administrator" {
+  name_regex  = "AWSReservedSSO_AdministratorAccess.*"
+  path_prefix = "/aws-reserved/sso.amazonaws.com/${var.region}"
+}
+
 data "aws_iam_role" "call_centre_data" {
   for_each = data.aws_iam_roles.call_centre_data.names
+  name     = each.key
+}
+
+data "aws_iam_role" "sso_administrator" {
+  for_each = data.aws_iam_roles.sso_administrator.names
   name     = each.key
 }
 
